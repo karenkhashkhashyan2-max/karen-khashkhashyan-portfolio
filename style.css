@@ -996,3 +996,13 @@ html:not(.js) .tab[aria-selected="true"] { background: var(--lime); }
   .site-header, .machine, .cursor, .filters, .tabs { display: none !important; }
   [data-intro], .card, .ln-i { opacity: 1 !important; transform: none !important; }
 }
+
+/* Independent games use the existing project card and case layout. */
+.grid[data-group="mygames"] .card-media { aspect-ratio: 1024 / 500; }
+.personal-screens { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; padding: var(--case-pad, 32px); }
+.personal-screens .shot { max-width: 440px; width: 100%; margin: 0 auto; }
+@media(max-width:699px) {
+  .tabs { flex-wrap: nowrap; }
+  .tab { padding-inline: 12px; font-size: 14px; gap: 6px; }
+  .personal-screens { grid-template-columns: minmax(0,1fr); padding: 20px; }
+}

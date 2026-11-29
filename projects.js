@@ -622,4 +622,68 @@ window.PROJECTS = [
     contribution: "<p>I designed the end-to-end UI/UX architecture for the tether.bet web application, creating a cohesive visual system across both the Sportsbook and Casino verticals. Key highlights include:</p><ul><li><strong>Unified Header &amp; Product Switcher</strong> Designed a clean top navigation bar with one-click mode switching (Sports / Casino), integrated crypto wallet management (Wallet button), balance readouts, and global account quick-actions.</li><li><strong>Modular Sportsbook Layout</strong> Structured a multi-column sports interface featuring a collapsible left sidebar for sports/leagues, dynamic promo card carousels, live match odds grids (1x2), and quick category filters (Football, Basketball, Esports, etc.).</li><li><strong>Dynamic Casino &amp; Provider Lobby</strong> Designed an intuitive casino discovery interface featuring rich game grid cards, category tabs (Top Games, Slots, Tether Originals), promotional banner carousels, and visual game provider filters (NetEnt, Hacksaw, Evoplay, etc.).</li><li><strong>Persistent Universal Betslip</strong> Created an integrated right-side Betslip container supporting Single, System, and Chain bet types, allowing players to build tickets, manage stakes, and place bets continuously across both sports and casino pages.</li><li><strong>High-Contrast Dark Visual System</strong> Developed a clean dark-mode UI with high-visibility emerald green accents, structured typography, and minimalist iconography to reduce eye strain during extended gaming sessions.</li></ul>",
     validation: "<p>The UI/UX design system was reviewed with product stakeholders and validated through usability testing with sports bettors and casino players. The unified architecture and persistent betslip drastically reduced friction when navigating between live sports and casino games, leading to higher cross-product conversion, faster bet execution times, and improved platform session retention.</p>",
   },
+{
+  "slug": "momo-merge",
+  "name": "Momo Merge",
+  "category": "personal",
+  "platform": "mobile",
+  "company": "Independent project · Karen Khashkhashyan",
+  "role": "Game design / UX / UI / Development",
+  "coverAlt": "Momo Merge Google Play banner with blue monsters and a castle garden",
+  "desktopAlt": "Momo Merge gameplay",
+  "mobile": false,
+  "link": null,
+  "summary": {
+    "en": "My own casual merge game, designed and built from the first idea.",
+    "hy": "Իմ անձնական merge խաղը՝ գաղափարից մինչև դիզայն և մշակում։",
+    "ru": "Моя собственная merge-игра: от идеи до дизайна и разработки."
+  },
+  "intro": {
+    "en": "Momo Merge is my independent mobile game. I created the game concept, visual direction, interfaces and playable experience, bringing my product design work into a game of my own.",
+    "hy": "Momo Merge-ն իմ անձնական բջջային խաղն է։ Ես ստեղծել եմ գաղափարը, տեսողական ոճը, ինտերֆեյսը և խաղային փորձառությունը։",
+    "ru": "Momo Merge — моя независимая мобильная игра. Я создал концепцию, визуальное направление, интерфейсы и игровой опыт."
+  },
+  "problem": "<p>Make a casual merge game that is easy to understand at the first drop, while keeping the board, monster progression and supporting controls readable as the space fills up.</p>",
+  "contribution": "<p>I designed and built the game from the initial idea: the monster merge mechanic, game board, visual style, home screen, gameplay interface and shop.</p><ul><li>Created the score, best score and next-monster hierarchy.</li><li>Designed shuffle, delete and change-monster power-ups and their confirmation flows.</li><li>Developed light and dark worlds, character skins, coin rewards and shop interactions.</li><li>Refined movement, merge feedback, sound and mobile controls through playable iterations.</li></ul>",
+  "validationLabel": "review",
+  "validation": "<p>I refined the playable experience through repeated iterations of the board layout, monster sizes, collision behavior, controls and visual feedback. The screens here show the game itself; this personal project brings together my game design, UX, UI and development work.</p>",
+  "screens": [
+    {
+      "file": "gameplay",
+      "alt": "Gameplay",
+      "label": {
+        "en": "Gameplay",
+        "hy": "Խաղային էկրան",
+        "ru": "Игровой процесс"
+      }
+    },
+    {
+      "file": "home",
+      "alt": "Home screen",
+      "label": {
+        "en": "Home screen",
+        "hy": "Գլխավոր էջ",
+        "ru": "Главный экран"
+      }
+    },
+    {
+      "file": "dark",
+      "alt": "Dark world",
+      "label": {
+        "en": "Dark world",
+        "hy": "Մութ աշխարհ",
+        "ru": "Тёмный мир"
+      }
+    },
+    {
+      "file": "shop",
+      "alt": "Character shop",
+      "label": {
+        "en": "Character shop",
+        "hy": "Կերպարների խանութ",
+        "ru": "Магазин персонажей"
+      }
+    }
+  ]
+}
 ];

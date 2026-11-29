@@ -20,7 +20,8 @@
 
   const bySlug = Object.fromEntries(PROJECTS.map((p, i) => [p.slug, { p, i }]));
   const isSportsbook = (p) => p.category === 'sportsbook';
-  const GAMES = PROJECTS.filter((p) => !isSportsbook(p));
+  const isPersonal = (p) => p.category === 'personal';
+  const GAMES = PROJECTS.filter((p) => !isSportsbook(p) && !isPersonal(p));
 
   /* ---------------- i18n ---------------- */
 
@@ -35,9 +36,9 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const lines = (html) => html.split(/<br\s*\/?>/i).map((l) => `<span class="ln"><span class="ln-i">${l}</span></span>`).join('');
 
-  const CATEGORY_KEY = { 'bet-on': 'catBetOn', table: 'catTable', slots: 'catSlots', betshop: 'catBetshop', sportsbook: 'catSportsbook' };
-  const PLATFORM_KEY = { online: 'platformOnline', retail: 'platformRetail', web: 'platformWeb' };
-  const SCREEN_KEY = { online: 'desktopScreen', retail: 'platformRetail', web: 'platformWeb' };
+  const CATEGORY_KEY = { 'bet-on': 'catBetOn', table: 'catTable', slots: 'catSlots', betshop: 'catBetshop', sportsbook: 'catSportsbook', personal: 'catPersonal' };
+  const PLATFORM_KEY = { online: 'platformOnline', retail: 'platformRetail', web: 'platformWeb', mobile: 'platformMobile' };
+  const SCREEN_KEY = { online: 'desktopScreen', retail: 'platformRetail', web: 'platformWeb', mobile: 'platformMobile' };
   const img = (p, name) => `assets/img/${p.slug}/${name}.webp`;
 
   function applyStaticText() {
@@ -81,7 +82,7 @@
   const ARROW = '<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6m0 0H7m7 0v7"/></svg>';
 
   function cardHTML(p) {
-    const wide = isSportsbook(p);
+    const wide = isSportsbook(p) || isPersonal(p);
     const sizes = wide ? '(min-width: 700px) 46vw, 92vw' : '(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 92vw';
     return `<li class="card" data-slug="${p.slug}" data-category="${p.category}">
       <a class="card-link" href="#work/${p.slug}" data-case="${p.slug}">
@@ -113,7 +114,8 @@
       return `<button class="chip" type="button" data-cat="${c}" aria-pressed="${c === state.category}"><span data-chip-label></span><span class="count">${n}</span></button>`;
     }).join('');
     $('[data-count="games"]').textContent = GAMES.length;
-    $('[data-count="sportsbooks"]').textContent = PROJECTS.length - GAMES.length;
+    $('[data-count="sportsbooks"]').textContent = PROJECTS.filter(isSportsbook).length;
+    $('[data-count="mygames"]').textContent = PROJECTS.filter(isPersonal).length;
   }
 
   function translateFilters() {
@@ -134,9 +136,9 @@
     }
   }
 
-  const shouldShow = (p) => (state.group === 'sportsbooks'
+  const shouldShow = (p) => (state.group === 'mygames' ? isPersonal(p) : state.group === 'sportsbooks'
     ? isSportsbook(p)
-    : !isSportsbook(p) && (state.category === 'all' || p.category === state.category));
+    : !isSportsbook(p) && !isPersonal(p) && (state.category === 'all' || p.category === state.category));
 
   let filterRun = 0;
   async function applyFilter({ animate = true } = {}) {
@@ -212,9 +214,9 @@
   tabsEl.addEventListener('keydown', (e) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
     e.preventDefault();
-    const groups = ['games', 'sportsbooks'];
+    const groups = ['games', 'sportsbooks', 'mygames'];
     const i = groups.indexOf(state.group);
-    const next = e.key === 'Home' ? 0 : e.key === 'End' ? 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + 2) % 2;
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? groups.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + groups.length) % groups.length;
     selectGroup(groups[next], true);
   });
 
@@ -469,7 +471,7 @@
     const next = PROJECTS[(i + 1) % PROJECTS.length];
     const category = p.genre ? `${t(CATEGORY_KEY[p.category])} · ${p.genre}` : t(CATEGORY_KEY[p.category]);
     const facts = [['company', p.company], ['category', category], ['platform', t(PLATFORM_KEY[p.platform])], ['discipline', p.role]];
-    const linkLabel = p.link.kind === 'figma' ? t('figma') : t('play', { name: p.name });
+    const linkLabel = p.link?.kind === 'figma' ? t('figma') : t('play', { name: p.name });
     const sourceNote = lang !== 'en' && [p.intro, p.problem, p.contribution, p.validation].some((v) => typeof v === 'string');
     const heading = (key) => t(key === 'validation' && p.validationLabel === 'review' ? 'review' : key);
     const lo = loSrc || img(p, 'cover-640');
@@ -477,7 +479,7 @@
     return `
       <div class="case-cover">
         <img class="cover-ambient" src="${lo}" alt="">
-        <div class="cover-frame${isSportsbook(p) ? ' is-wide' : ''}"><img class="cover-lo" src="${lo}" alt=""><img class="cover-hi" src="${img(p, 'cover-1280')}" alt="" decoding="async"></div>
+        <div class="cover-frame${isSportsbook(p) || isPersonal(p) ? ' is-wide' : ''}"><img class="cover-lo" src="${lo}" alt=""><img class="cover-hi" src="${img(p, 'cover-1280')}" alt="" decoding="async"></div>
       </div>
       <header class="case-head">
         <div class="case-main" data-reveal>
@@ -488,13 +490,15 @@
         </div>
         <div class="case-side" data-reveal>
           <dl class="case-facts">${facts.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-          <a class="btn btn-primary" href="${esc(p.link.href)}" target="_blank" rel="noopener noreferrer external">
+          ${p.link ? `<a class="btn btn-primary" href="${esc(p.link.href)}" target="_blank" rel="noopener noreferrer external">
             <span>${esc(linkLabel)}</span>
             <svg class="icon icon-out" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6m0 0H7m7 0v7"/></svg>
-          </a>
+          </a>` : ''}
         </div>
       </header>
-      <section class="case-screens${p.mobile === false ? ' is-single' : ''}" data-reveal>
+      ${isPersonal(p) ? `<section class="personal-screens" data-reveal>
+        ${p.screens.map((shot) => `<figure class="shot"><img src="assets/img/${p.slug}/${shot.file}.webp" alt="${esc(shot.alt)}" loading="lazy" decoding="async"><figcaption>${text(shot.label)}</figcaption></figure>`).join('')}
+      </section>` : `      <section class="case-screens${p.mobile === false ? ' is-single' : ''}" data-reveal>
         <figure class="shot shot-desktop">
           <img src="${img(p, 'desktop')}" alt="${esc(p.desktopAlt)}" loading="lazy" decoding="async">
           <figcaption>${t(SCREEN_KEY[p.platform])}</figcaption>
@@ -504,6 +508,7 @@
           <figcaption>${t('finalScreen')}</figcaption>
         </figure>`}
       </section>
+`}
       <section class="case-story">
         ${['problem', 'contribution', 'validation'].map((key) => `
           <div class="story-row">

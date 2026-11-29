@@ -5,6 +5,10 @@
 */
 window.I18N = {
   en: {
+    myGames: "My Games",
+    catPersonal: "Independent game · Created by Karen",
+    platformMobile: "Mobile",
+
     siteTitle: 'Karen Khashkhashyan · Product Designer',
     skip: 'Skip to content',
     home: 'Karen Khashkhashyan, home',
@@ -102,6 +106,10 @@ window.I18N = {
   },
 
   hy: {
+    myGames: "Իմ խաղերը",
+    catPersonal: "Անձնական խաղ · Հեղինակ՝ Կարեն",
+    platformMobile: "Բջջային",
+
     siteTitle: 'Կարեն Խաշխաշյան · Պրոդուկտ դիզայներ',
     skip: 'Անցնել բովանդակությանը',
     home: 'Կարեն Խաշխաշյան, գլխավոր',
@@ -199,6 +207,10 @@ window.I18N = {
   },
 
   ru: {
+    myGames: "Мои игры",
+    catPersonal: "Собственная игра · Автор — Карен",
+    platformMobile: "Мобильная игра",
+
     siteTitle: 'Карен Хашхашян · Продуктовый дизайнер',
     skip: 'Перейти к содержимому',
     home: 'Карен Хашхашян, главная',
