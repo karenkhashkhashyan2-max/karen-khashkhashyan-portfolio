@@ -5,6 +5,7 @@
 */
 window.I18N = {
   en: {
+    browserDemo: "Play browser demo",
     myGames: "My Games",
     catPersonal: "Independent game · Created by Karen",
     platformMobile: "Mobile",
@@ -106,6 +107,7 @@ window.I18N = {
   },
 
   hy: {
+    browserDemo: "Խաղալ browser տարբերակը",
     myGames: "Իմ խաղերը",
     catPersonal: "Անձնական խաղ · Հեղինակ՝ Կարեն",
     platformMobile: "Բջջային",
@@ -207,6 +209,7 @@ window.I18N = {
   },
 
   ru: {
+    browserDemo: "Играть в браузере",
     myGames: "Мои игры",
     catPersonal: "Собственная игра · Автор — Карен",
     platformMobile: "Мобильная игра",

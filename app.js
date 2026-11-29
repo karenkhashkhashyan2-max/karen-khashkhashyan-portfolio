@@ -231,7 +231,7 @@
     screen.alt = '';
     screen.decoding = 'async';
     screen.addEventListener('load', () => screen.classList.add('is-ready'), { once: true });
-    screen.src = img(bySlug[link.dataset.case].p, 'desktop-960');
+    screen.src = img(bySlug[link.dataset.case].p, isPersonal(bySlug[link.dataset.case].p) ? 'cover-1280' : 'desktop-960');
     media.append(screen);
   });
 
@@ -471,7 +471,7 @@
     const next = PROJECTS[(i + 1) % PROJECTS.length];
     const category = p.genre ? `${t(CATEGORY_KEY[p.category])} · ${p.genre}` : t(CATEGORY_KEY[p.category]);
     const facts = [['company', p.company], ['category', category], ['platform', t(PLATFORM_KEY[p.platform])], ['discipline', p.role]];
-    const linkLabel = p.link?.kind === 'figma' ? t('figma') : t('play', { name: p.name });
+    const linkLabel = p.link?.kind === 'browser' ? t('browserDemo') : p.link?.kind === 'figma' ? t('figma') : t('play', { name: p.name });
     const sourceNote = lang !== 'en' && [p.intro, p.problem, p.contribution, p.validation].some((v) => typeof v === 'string');
     const heading = (key) => t(key === 'validation' && p.validationLabel === 'review' ? 'review' : key);
     const lo = loSrc || img(p, 'cover-640');
@@ -1113,7 +1113,7 @@
       if (!screens.has(p.slug)) {
         const im = new Image();
         im.decoding = 'async';
-        im.src = img(p, 'desktop-960');
+        im.src = img(p, isPersonal(p) ? 'cover-1280' : 'desktop-960');
         screens.set(p.slug, im.decode().then(() => im).catch(() => null));
       }
       return screens.get(p.slug);

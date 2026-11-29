@@ -632,7 +632,7 @@ window.PROJECTS = [
   "coverAlt": "Momo Merge Google Play banner with blue monsters and a castle garden",
   "desktopAlt": "Momo Merge gameplay",
   "mobile": false,
-  "link": null,
+  "link": {"kind":"browser","href":"https://monster-merge.karen-khashkhashyan2.chatgpt.site"},
   "summary": {
     "en": "My own casual merge game, designed and built from the first idea.",
     "hy": "Իմ անձնական merge խաղը՝ գաղափարից մինչև դիզայն և մշակում։",
