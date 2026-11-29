@@ -159,7 +159,8 @@
       if (run !== filterRun) return;
     }
 
-    const flipState = animated ? Flip.getState(cards.filter((c) => !c.hidden)) : null;
+    // Include hidden cards so Flip can detect their first entrance into the grid.
+    const flipState = animated ? Flip.getState(cards) : null;
     grid.dataset.group = state.group;
     filtersEl.hidden = state.group !== 'games';
     cards.forEach((c) => { c.hidden = !shouldShow(bySlug[c.dataset.slug].p); });
@@ -170,6 +171,11 @@
 
     if (flipState) {
       const visible = cards.filter((c) => !c.hidden);
+      // Scroll reveal initializes cards at opacity 0, including the hidden tab.
+      // Filtering owns their visibility from now on, independently of scroll triggers.
+      visible.forEach((c) => { c.dataset.revealed = '1'; });
+      gsap.killTweensOf(visible);
+      gsap.set(visible, { opacity: 1, clearProps: 'transform' });
       Flip.from(flipState, {
         targets: visible,
         duration: 0.6,
@@ -1320,7 +1326,7 @@
       start: 'top 94%',
       once: true,
       onEnter: (batch) => {
-        const fresh = batch.filter((c) => !c.dataset.revealed);
+        const fresh = batch.filter((c) => !c.hidden && !c.dataset.revealed);
         fresh.forEach((c) => { c.dataset.revealed = '1'; });
         gsap.to(fresh, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, overwrite: 'auto', clearProps: 'transform' });
         gsap.fromTo(fresh.map((c) => $('.card-media', c)), { clipPath: 'inset(9% 9% 9% 9% round 14px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.3, ease: 'expo.out', stagger: 0.08, clearProps: 'clipPath' });
@@ -1400,3 +1406,4 @@
   };
   requestAnimationFrame(start);
 })();
+
