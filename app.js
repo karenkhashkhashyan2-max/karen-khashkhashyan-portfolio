@@ -490,11 +490,11 @@
         </div>
         <div class="case-side" data-reveal>
           <dl class="case-facts">${facts.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+          ${p.slug === 'momo-merge' ? `<a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.karenkhashkhashyan.momomerge" target="_blank" rel="noopener noreferrer external"><span>View in Play Market</span></a>` : ''}
           ${p.link ? `<a class="btn ${p.slug === 'momo-merge' ? 'btn-ghost' : 'btn-primary'}" href="${esc(p.link.href)}" target="_blank" rel="noopener noreferrer external">
             <span>${esc(linkLabel)}</span>
             <svg class="icon icon-out" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6m0 0H7m7 0v7"/></svg>
           </a>` : ''}
-          ${p.slug === 'momo-merge' ? `<a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.karenkhashkhashyan.momomerge" target="_blank" rel="noopener noreferrer external"><span>View in Play Market</span></a>` : ''}
         </div>
       </header>
       ${isPersonal(p) ? `<section class="personal-screens" data-reveal>
